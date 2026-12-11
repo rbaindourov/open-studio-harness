@@ -54,6 +54,11 @@ dev = [
   "build>=1.2.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/rbaindourov/open-studio-harness"
+Repository = "https://github.com/rbaindourov/open-studio-harness"
+Issues = "https://github.com/rbaindourov/open-studio-harness/issues"
+
 [project.scripts]
 studio = "studio_harness.cli.main:main"
 studio-hub = "studio_harness.cli.main:hub_main"

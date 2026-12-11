@@ -33,7 +33,9 @@ Anyone can spin up a hub, invite GPU contributors from behind any home router/NA
 ## 5-Minute Quickstart
 
 ```bash
-# 1. Install
+# 1. Clone & install
+git clone https://github.com/rbaindourov/open-studio-harness.git
+cd open-studio-harness
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[hub,worker,dev]"
 
