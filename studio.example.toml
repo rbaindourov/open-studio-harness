@@ -1,0 +1,42 @@
+# Open Studio Harness — Example Configuration (copy to studio.toml)
+
+[hub]
+host = "0.0.0.0"
+port = 7860
+hub_id = "studio-hub"
+public_url = "http://127.0.0.1:7860"
+data_dir = "~/.studio_harness"
+plugins_dir = "./plugins"
+# Restrict community pull nodes to explicitly allowlisted plugin IDs + SHA-256 digests
+enforce_plugin_allowlist = false
+# Enable built-in prompt/output moderation hook (recommended true on public hubs)
+moderation_enabled = true
+# Allow new users to self-register with starter credits on a public hub
+allow_user_registration = true
+starter_credits = 250.0
+
+[economy]
+# Reward token settled to GPU contributors (MechaMinds MECHA / MCH by default, configurable)
+token_name = "MECHA"
+token_symbol = "MCH"
+token_decimals = 18
+# Credits-to-token conversion rate (1.0 credit = 1.0 MCH by default)
+credits_per_token = 1.0
+# Hub operator fee in basis points (1500 = 15% operator rake, 85% GPU contributor reward)
+operator_fee_bps = 1500
+# Optional on-chain settlement metadata (never store private keys here; sign payouts offline)
+chain_name = "Base"
+chain_id = 8453
+token_contract = ""
+operator_treasury_wallet = ""
+# Minimum pending MCH balance before a contributor is included in a payout batch
+min_payout_tokens = 10.0
+
+[worker]
+transport = "pull" # "pull" (outbound NAT-friendly) or "push" (LAN HTTP listener)
+hub_url = "http://127.0.0.1:7860"
+push_port = 7861
+heartbeat_seconds = 10
+claim_wait_seconds = 20
+wallet_address = "" # EVM 0x... address where MECHA (MCH) contributor rewards accrue
+allow_community_jobs = true

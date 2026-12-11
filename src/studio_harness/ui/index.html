@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Studio Harness — AI Cinema, Image &amp; GPU Node Marketplace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305d9e8'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' fill='%23030611'%3E%E2%97%88%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="osh-shell">
+    <header class="osh-topbar">
+      <div class="osh-brand">
+        <span class="osh-logo-mark" aria-hidden="true">◈</span>
+        <div>
+          <h1 class="osh-brand-title">Open Studio Harness</h1>
+          <p class="osh-brand-sub">Open-Source Multi-Model Cinema, Image &amp; Blender 3D GPU Mesh</p>
+        </div>
+      </div>
+
+      <nav class="osh-nav" aria-label="Studio Workspaces">
+        <button type="button" class="osh-nav-btn is-active" data-tab="studio">Cinema &amp; Image Studio</button>
+        <button type="button" class="osh-nav-btn" data-tab="nodes">GPU Mesh (<span id="nav-node-count">0</span>)</button>
+        <button type="button" class="osh-nav-btn" data-tab="economy">MECHA Economy</button>
+        <button type="button" class="osh-nav-btn" data-tab="characters">Character IDs &amp; LoRAs</button>
+      </nav>
+
+      <div class="osh-wallet-pill">
+        <span class="osh-user-badge" id="hdr-username">creator</span>
+        <span class="osh-credits-badge"><strong id="hdr-credits">0</strong> Credits</span>
+        <button type="button" id="btn-quick-topup" class="osh-mini-btn">+ Top Up</button>
+      </div>
+    </header>
+
+    <div class="osh-econ-ribbon" id="econ-ribbon">
+      <span><strong>3-Party Compute Marketplace:</strong> Creators pay dynamic per-model credits</span>
+      <span class="osh-dot">•</span>
+      <span>GPU Contributors earn <strong id="ribbon-contrib-pct">85%</strong> in <strong id="ribbon-symbol">MCH</strong></span>
+      <span class="osh-dot">•</span>
+      <span>Hub Operator takes <strong id="ribbon-op-pct">15%</strong></span>
+      <span class="osh-dot">•</span>
+      <span>Live SSE: <strong id="sse-status" class="is-live">Connecting...</strong></span>
+    </div>
+
+    <!-- TAB 1: HIGGSFIELD-STYLE CINEMA & IMAGE STUDIO -->
+    <main class="osh-main" id="tab-studio">
+      <section class="osh-panel osh-composer" aria-label="Generation Composer">
+        <div class="osh-panel-head">
+          <h2>Director &amp; Model Studio</h2>
+          <div class="osh-mode-pills">
+            <button type="button" class="osh-pill is-active" data-studio-filter="all">All Models</button>
+            <button type="button" class="osh-pill" data-studio-filter="image">Image</button>
+            <button type="button" class="osh-pill" data-studio-filter="cinema">Cinema</button>
+            <button type="button" class="osh-pill" data-studio-filter="3d">Blender 3D</button>
+            <button type="button" class="osh-pill" data-studio-filter="utility">Upscale &amp; Cutout</button>
+          </div>
+        </div>
+
+        <div class="osh-model-grid" id="model-grid" role="listbox" aria-label="Available Models"></div>
+
+        <form id="studio-form" class="osh-form">
+          <div class="osh-field">
+            <label for="inp-prompt">Scene Prompt</label>
+            <textarea id="inp-prompt" rows="3" placeholder="Describe your scene, character, lighting, or architectural subject..."></textarea>
+          </div>
+
+          <!-- Higgsfield-Style Cinema Director Panel -->
+          <fieldset class="osh-director-box">
+            <legend>Cinema Director Optics &amp; Motion Presets</legend>
+            <div class="osh-grid-3">
+              <div class="osh-field">
+                <label for="sel-camera-body">Camera Body</label>
+                <select id="sel-camera-body"></select>
+              </div>
+              <div class="osh-field">
+                <label for="sel-lens">Optical Lens</label>
+                <select id="sel-lens"></select>
+              </div>
+              <div class="osh-field">
+                <label for="sel-aperture">Aperture (DOF)</label>
+                <select id="sel-aperture"></select>
+              </div>
+              <div class="osh-field">
+                <label for="sel-motion">Camera Motion</label>
+                <select id="sel-motion"></select>
+              </div>
+              <div class="osh-field">
+                <label for="sel-lighting">Lighting Vibe</label>
+                <select id="sel-lighting"></select>
+              </div>
+              <div class="osh-field">
+                <label for="sel-character">Character / Style ID</label>
+                <select id="sel-character"><option value="">None (Freeform)</option></select>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="osh-grid-4">
+            <div class="osh-field">
+              <label for="sel-node">Target GPU Node</label>
+              <select id="sel-node"><option value="auto">Auto (Best Online Node)</option></select>
+            </div>
+            <div class="osh-field">
+              <label for="sel-width">Width</label>
+              <select id="sel-width">
+                <option value="512">512</option>
+                <option value="768">768</option>
+                <option value="1024" selected>1024</option>
+                <option value="1280">1280</option>
+              </select>
+            </div>
+            <div class="osh-field">
+              <label for="sel-height">Height</label>
+              <select id="sel-height">
+                <option value="512">512</option>
+                <option value="576" selected>576</option>
+                <option value="720">720</option>
+                <option value="1024">1024</option>
+              </select>
+            </div>
+            <div class="osh-field">
+              <label for="inp-seed">Seed</label>
+              <input id="inp-seed" type="number" value="42" />
+            </div>
+          </div>
+
+          <div class="osh-grid-2">
+            <div class="osh-field">
+              <label for="inp-image-file">Optional Input Image (Img2Img / Upscale / Cutout)</label>
+              <input id="inp-image-file" type="file" accept=".png,.jpg,.jpeg,.webp" />
+            </div>
+            <div class="osh-field">
+              <label for="inp-mesh-file">Optional 3D Mesh (.glb / .blend for Blender Cycles)</label>
+              <input id="inp-mesh-file" type="file" accept=".glb,.blend" />
+            </div>
+          </div>
+
+          <div class="osh-quote-bar" id="quote-bar">
+            <span>Estimated Cost: <strong id="quote-credits">2.50</strong> credits</span>
+            <span>Contributor Reward: <strong id="quote-contrib" class="is-mch">2.125 MCH</strong></span>
+            <span>Operator Fee: <strong id="quote-op">0.375 MCH</strong></span>
+          </div>
+
+          <div class="osh-actions">
+            <button type="submit" id="btn-generate" class="osh-btn osh-btn-primary">Generate on GPU Mesh</button>
+            <button type="button" id="btn-compare" class="osh-btn osh-btn-secondary">A/B Compare (Canvas vs Cinema)</button>
+            <button type="button" id="btn-pipeline" class="osh-btn osh-btn-secondary">Run Pipeline (Gen → Cutout → 2x Upscale)</button>
+          </div>
+          <p class="osh-feedback" id="studio-feedback" role="status"></p>
+        </form>
+      </section>
+
+      <section class="osh-panel osh-gallery" aria-label="Live Generation Feed">
+        <div class="osh-panel-head">
+          <h2>Live Render &amp; Settlement Feed</h2>
+          <span class="osh-muted" id="feed-count">0 jobs</span>
+        </div>
+        <div class="osh-job-list" id="job-list"></div>
+      </section>
+    </main>
+
+    <!-- TAB 2: GPU NODE MESH -->
+    <main class="osh-main osh-single" id="tab-nodes" hidden>
+      <section class="osh-panel">
+        <div class="osh-panel-head">
+          <h2>Connected GPU &amp; CPU Contributor Nodes</h2>
+          <span class="osh-muted">Push (LAN) + Outbound Pull (NAT-friendly)</span>
+        </div>
+        <div class="osh-node-grid" id="node-grid"></div>
+      </section>
+
+      <section class="osh-panel">
+        <div class="osh-panel-head">
+          <h2>Contribute Your GPU &amp; Earn MECHA (MCH)</h2>
+        </div>
+        <p class="osh-muted">Operators generate a one-time join code via the CLI (<code>studio join-code</code>) or below using their Operator Bearer token. Contributors join from behind any home router/NAT without opening inbound ports.</p>
+        <div class="osh-inline-form">
+          <input id="inp-op-token-join" type="password" placeholder="Operator Bearer Token (from ~/.studio_harness/operator_token)" />
+          <input id="inp-join-label" type="text" placeholder="Node label (e.g. contributor-rtx4090)" />
+          <button type="button" id="btn-create-join-code" class="osh-btn osh-btn-primary">Issue Join Code</button>
+        </div>
+        <pre class="osh-code-block" id="join-code-output" hidden></pre>
+      </section>
+    </main>
+
+    <!-- TAB 3: MECHA ECONOMY & LEDGER -->
+    <main class="osh-main osh-single" id="tab-economy" hidden>
+      <section class="osh-panel">
+        <div class="osh-panel-head">
+          <h2>MECHA (<span id="eco-symbol-h">MCH</span>) Tokenomics &amp; Operator Treasury</h2>
+          <button type="button" id="btn-deposit-100" class="osh-btn osh-btn-secondary">+ Deposit 100 Credits (Demo)</button>
+        </div>
+        <div class="osh-kpi-grid">
+          <div class="osh-kpi"><span class="osh-kpi-label">Operator Treasury Earned</span><strong id="kpi-op-mch">0.000 MCH</strong></div>
+          <div class="osh-kpi"><span class="osh-kpi-label">Contributor Rewards Earned</span><strong id="kpi-contrib-mch">0.000 MCH</strong></div>
+          <div class="osh-kpi"><span class="osh-kpi-label">Pending Contributor Payouts</span><strong id="kpi-pending-mch">0.000 MCH</strong></div>
+          <div class="osh-kpi"><span class="osh-kpi-label">Active Job Escrow</span><strong id="kpi-escrow">0.00 Credits</strong></div>
+        </div>
+        <div class="osh-inline-form">
+          <input id="inp-op-token-payout" type="password" placeholder="Operator Bearer Token to prepare payout batch" />
+          <input id="inp-min-payout" type="number" step="0.1" value="1.0" />
+          <button type="button" id="btn-prepare-payout" class="osh-btn osh-btn-primary">Prepare MECHA Payout Batch</button>
+        </div>
+        <pre class="osh-code-block" id="payout-batch-output" hidden></pre>
+      </section>
+
+      <section class="osh-panel">
+        <div class="osh-panel-head">
+          <h2>Immutable Double-Entry Settlement Ledger</h2>
+        </div>
+        <div class="osh-table-wrap">
+          <table class="osh-table">
+            <thead>
+              <tr><th>Type</th><th>Account</th><th>Credits Δ</th><th>MCH Δ</th><th>Job / Ref</th><th>Memo</th></tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 4: CHARACTER IDs & SAFETENSORS LORAs -->
+    <main class="osh-main osh-single" id="tab-characters" hidden>
+      <section class="osh-panel">
+        <div class="osh-panel-head">
+          <h2>Character &amp; Style IDs (Consistent Cast Profiles)</h2>
+        </div>
+        <form id="char-form" class="osh-inline-form">
+          <input id="inp-char-name" type="text" placeholder="Character Name (e.g. Nova Courier)" required />
+          <input id="inp-char-trigger" type="text" placeholder="Trigger Token (e.g. nova_courier_v1)" required />
+          <input id="inp-char-notes" type="text" placeholder="Wardrobe / visual consistency notes" />
+          <button type="submit" class="osh-btn osh-btn-primary">Save Character ID</button>
+        </form>
+        <div class="osh-char-grid" id="char-grid"></div>
+      </section>
+
+      <section class="osh-panel">
+        <div class="osh-panel-head">
+          <h2>Zero-Trust .safetensors Style LoRA Registry</h2>
+          <span class="osh-muted">Strictly rejects .ckpt / .pt / .bin / .pkl pickle files</span>
+        </div>
+        <form id="lora-form" class="osh-inline-form">
+          <input id="inp-lora-file" type="file" accept=".safetensors" required />
+          <input id="inp-lora-name" type="text" placeholder="Display Name" />
+          <input id="inp-lora-trigger" type="text" placeholder="Trigger Token" />
+          <button type="submit" class="osh-btn osh-btn-secondary">Validate &amp; Upload .safetensors</button>
+        </form>
+        <p class="osh-feedback" id="lora-feedback" role="status"></p>
+        <div class="osh-char-grid" id="lora-grid"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

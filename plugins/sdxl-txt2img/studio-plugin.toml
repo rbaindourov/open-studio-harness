@@ -1,0 +1,84 @@
+[plugin]
+id = "sdxl-txt2img"
+version = "0.1.0"
+name = "Stable Diffusion XL 1.0 (Open Weights)"
+license = "CreativeML Open RAIL++-M"
+description = "High-resolution 1024px photorealistic & illustration generator using pure .safetensors SDXL weights with Cinema Studio optics and optional custom .safetensors LoRA."
+entrypoint = "runner.py:Runner"
+runtime = "venv"
+python = ">=3.11"
+requirements = ["torch>=2.3", "diffusers>=0.30", "transformers>=4.44", "safetensors>=0.4", "accelerate>=0.33"]
+
+[[task]]
+id = "sdxl_txt2img"
+kind = "txt2img"
+name = "SDXL 1.0 Base (.safetensors)"
+studio = "image"
+best_for = "1024px photorealistic plates, editorial portraits, architecture, and custom .safetensors LoRAs"
+typical_seconds = "6-14s"
+
+[task.requires]
+gpu = true
+vram_mb = 8000
+capabilities = ["cuda", "diffusers"]
+
+[task.pricing]
+base_credits = 8.0
+per_megapixel_credits = 2.0
+per_step_credits = 0.1
+
+[task.inputs.prompt]
+type = "string"
+label = "Prompt"
+ui = "textarea"
+required = true
+placeholder = "Cinematic wide shot of a rain-soaked Tokyo cyber workshop at midnight, shallow depth of field"
+
+[task.inputs.negative_prompt]
+type = "string"
+label = "Negative Prompt"
+default = "blurry, watermark, lowres, deformed hands, text artifacts"
+
+[task.inputs.width]
+type = "int"
+label = "Width"
+ui = "select"
+default = 1024
+enum = [768, 1024, 1280, 1344]
+
+[task.inputs.height]
+type = "int"
+label = "Height"
+ui = "select"
+default = 1024
+enum = [768, 1024, 1280]
+
+[task.inputs.steps]
+type = "int"
+label = "Inference Steps"
+default = 24
+min_value = 8
+max_value = 60
+
+[task.inputs.guidance_scale]
+type = "float"
+label = "CFG Guidance"
+default = 7.0
+
+[task.inputs.seed]
+type = "int"
+label = "Seed"
+default = 42
+
+[task.inputs.lora_filename]
+type = "string"
+label = "Optional .safetensors LoRA"
+default = ""
+
+[task.outputs]
+image = "image"
+
+[weights."stabilityai/stable-diffusion-xl-base-1.0"]
+rev = "main"
+license = "CreativeML Open RAIL++-M"
+files = ["unet/diffusion_pytorch_model.fp16.safetensors", "vae/diffusion_pytorch_model.fp16.safetensors"]

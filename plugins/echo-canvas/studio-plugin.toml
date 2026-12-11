@@ -1,0 +1,104 @@
+[plugin]
+id = "echo-canvas"
+version = "0.1.0"
+name = "Studio Canvas (Zero-GPU Reference Renderer)"
+license = "Apache-2.0"
+description = "Deterministic CPU-ready reference image & cinema storyboard plugin for instant onboarding, A/B compare, pipeline chaining, and CI tests without requiring a GPU."
+entrypoint = "runner.py:Runner"
+runtime = "host"
+python = ">=3.11"
+requirements = ["pillow>=10.0.0"]
+
+[[task]]
+id = "echo_txt2img"
+kind = "txt2img"
+name = "Studio Canvas — Instant Concept Plate"
+studio = "image"
+best_for = "Zero-GPU testing, instant storyboard framing, and verifying MECHA escrow settlement end-to-end"
+typical_seconds = "< 1s"
+
+[task.requires]
+gpu = false
+vram_mb = 0
+capabilities = ["cpu", "pillow"]
+
+[task.pricing]
+base_credits = 2.0
+per_megapixel_credits = 0.5
+per_step_credits = 0.0
+
+[task.inputs.prompt]
+type = "string"
+label = "Visual Prompt"
+ui = "textarea"
+required = true
+placeholder = "Rain-slicked neon cyber street, glowing magenta signage, volumetric mist"
+
+[task.inputs.width]
+type = "int"
+label = "Width"
+ui = "select"
+default = 1024
+enum = [512, 768, 1024, 1280]
+
+[task.inputs.height]
+type = "int"
+label = "Height"
+ui = "select"
+default = 576
+enum = [512, 576, 768, 1024]
+
+[task.inputs.seed]
+type = "int"
+label = "Seed"
+default = 42
+
+[task.outputs]
+image = "image"
+
+[[task]]
+id = "echo_cinema_frame"
+kind = "txt2img"
+name = "Cinema Storyboard — Director Framing Plate"
+studio = "cinema"
+best_for = "Previewing Cinema Studio camera body, anamorphic lens, aperture, and motion choreography instantaneously"
+typical_seconds = "< 1s"
+
+[task.requires]
+gpu = false
+vram_mb = 0
+capabilities = ["cpu", "pillow"]
+
+[task.pricing]
+base_credits = 3.0
+per_megapixel_credits = 0.5
+per_step_credits = 0.0
+
+[task.inputs.prompt]
+type = "string"
+label = "Scene Action"
+ui = "textarea"
+required = true
+placeholder = "Lone courier crossing a wet glass bridge as holographic cranes sweep overhead"
+
+[task.inputs.width]
+type = "int"
+label = "Width"
+ui = "select"
+default = 1280
+enum = [768, 1024, 1280]
+
+[task.inputs.height]
+type = "int"
+label = "Height"
+ui = "select"
+default = 720
+enum = [576, 720, 768]
+
+[task.inputs.seed]
+type = "int"
+label = "Seed"
+default = 108
+
+[task.outputs]
+image = "image"

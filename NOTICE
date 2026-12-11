@@ -1,0 +1,9 @@
+Open Studio Harness
+Copyright 2026 Mechanical Minds Institute & Contributors
+
+This product includes software developed by the Open Studio Harness contributors
+and the Mechanical Minds Institute (https://mechaminds.net).
+
+Third-party AI model weights referenced by optional plugins (such as SDXL,
+FLUX.1-schnell, Real-ESRGAN, RemBG, and Blender) are distributed under their own
+licenses by their respective authors and are NOT bundled inside this repository.

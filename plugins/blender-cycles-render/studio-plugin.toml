@@ -1,0 +1,63 @@
+[plugin]
+id = "blender-cycles-render"
+version = "0.1.0"
+name = "Blender Cycles Headless Studio Renderer"
+license = "GPL-3.0-or-later"
+description = "Headless Blender Cycles path-traced studio still & multi-angle turntable renderer supporting .glb/.blend uploads or built-in calibration geometry across CUDA/OptiX/CPU nodes."
+entrypoint = "runner.py:Runner"
+runtime = "host"
+python = ">=3.11"
+requirements = ["pillow>=10.0.0"]
+
+[[task]]
+id = "blender_cycles_render"
+kind = "blender-render"
+name = "Blender Cycles Studio Render (.glb / .blend)"
+studio = "3d"
+best_for = "Path-traced studio product shots, 3D character turntables, and Cinema Director camera orbit renders"
+typical_seconds = "4-30s"
+
+[task.requires]
+gpu = false
+vram_mb = 0
+capabilities = ["blender"]
+
+[task.pricing]
+base_credits = 6.0
+per_megapixel_credits = 1.0
+per_step_credits = 0.05
+
+[task.inputs.mesh]
+type = "mesh"
+label = "Optional .glb or .blend Asset"
+ui = "file"
+required = false
+
+[task.inputs.width]
+type = "int"
+label = "Render Width"
+ui = "select"
+default = 1024
+enum = [512, 768, 1024, 1280]
+
+[task.inputs.height]
+type = "int"
+label = "Render Height"
+ui = "select"
+default = 576
+enum = [512, 576, 720, 1024]
+
+[task.inputs.samples]
+type = "int"
+label = "Cycles Samples"
+default = 32
+min_value = 8
+max_value = 256
+
+[task.inputs.transparent_bg]
+type = "bool"
+label = "Transparent Alpha Film"
+default = true
+
+[task.outputs]
+image = "image"

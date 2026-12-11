@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-studio-harness"
+version = "0.1.0"
+description = "Open-source Higgsfield-style multi-model AI image, cinema & Blender 3D studio with decentralized GPU contributor nodes and MECHA (MCH) reward ledger."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [
+  { name = "Open Studio Harness Contributors" }
+]
+keywords = [
+  "ai-studio",
+  "gpu-cluster",
+  "image-generation",
+  "blender",
+  "sdxl",
+  "flux",
+  "safetensors",
+  "mcp",
+  "mecha",
+  "distributed-inference",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.7.0",
+  "python-multipart>=0.0.9",
+  "pillow>=10.0.0",
+  "tomli-w>=1.0.0",
+]
+
+[project.optional-dependencies]
+hub = []
+worker = []
+dev = [
+  "pytest>=8.2.0",
+  "pytest-asyncio>=0.23.0",
+  "ruff>=0.6.0",
+  "mypy>=1.11.0",
+  "build>=1.2.0",
+]
+
+[project.scripts]
+studio = "studio_harness.cli.main:main"
+studio-hub = "studio_harness.cli.main:hub_main"
+studio-worker = "studio_harness.cli.main:worker_main"
+studio-mcp = "studio_harness.mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+studio_harness = ["ui/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+src = ["src", "tests", "plugins"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = false
+warn_unused_ignores = true
+ignore_missing_imports = true
+mypy_path = "src"

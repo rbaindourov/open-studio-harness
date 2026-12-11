@@ -1,0 +1,44 @@
+[plugin]
+id = "realesrgan-upscale"
+version = "0.1.0"
+name = "Real-ESRGAN & Lanczos Super-Resolution"
+license = "BSD-3-Clause"
+description = "2x / 4x image upscaling using Real-ESRGAN on GPU when installed, with crisp Pillow Lanczos + UnsharpMask fallback on CPU workers."
+entrypoint = "runner.py:Runner"
+runtime = "host"
+python = ">=3.11"
+requirements = ["pillow>=10.0.0"]
+
+[[task]]
+id = "realesrgan_upscale"
+kind = "upscale"
+name = "2x / 4x AI Upscaler"
+studio = "utility"
+best_for = "Upscaling generated frames or final pipeline steps to 2K/4K delivery resolution"
+typical_seconds = "1-5s"
+
+[task.requires]
+gpu = false
+vram_mb = 0
+capabilities = ["cpu", "pillow"]
+
+[task.pricing]
+base_credits = 3.0
+per_megapixel_credits = 0.5
+per_step_credits = 0.0
+
+[task.inputs.image]
+type = "image"
+label = "Input Image"
+ui = "file"
+required = true
+
+[task.inputs.scale]
+type = "int"
+label = "Scale Factor"
+ui = "select"
+default = 2
+enum = [2, 4]
+
+[task.outputs]
+image = "image"

@@ -1,0 +1,43 @@
+services:
+  studio-hub:
+    build:
+      context: ..
+      dockerfile: docker/hub.Dockerfile
+    ports:
+      - "7860:7860"
+    environment:
+      STUDIO_HUB_PUBLIC_URL: "http://127.0.0.1:7860"
+      STUDIO_OPERATOR_FEE_BPS: "1500"
+      STUDIO_TOKEN_SYMBOL: "MCH"
+    volumes:
+      - hub_data:/data
+
+  # Example CPU worker joining via NAT-friendly outbound pull transport:
+  # 1. Start hub: docker compose up -d studio-hub
+  # 2. Issue a join code: docker compose exec studio-hub studio join-code --hub http://127.0.0.1:7860
+  # 3. Run worker with JOIN_CODE & WALLET_ADDRESS:
+  #    JOIN_CODE=JOIN-XXXX-YYYY WALLET_ADDRESS=0x... docker compose --profile worker up -d
+  studio-worker-cpu:
+    profiles: ["worker"]
+    build:
+      context: ..
+      dockerfile: docker/worker.cpu.Dockerfile
+    depends_on:
+      - studio-hub
+    command:
+      [
+        "join",
+        "http://studio-hub:7860",
+        "--code",
+        "${JOIN_CODE:-}",
+        "--wallet",
+        "${WALLET_ADDRESS:-}",
+        "--node-id",
+        "docker-cpu-node",
+      ]
+    volumes:
+      - worker_data:/worker-data
+
+volumes:
+  hub_data:
+  worker_data:

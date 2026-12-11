@@ -1,0 +1,69 @@
+[plugin]
+id = "flux-schnell-txt2img"
+version = "0.1.0"
+name = "FLUX.1-schnell (Apache-2.0 Open Weights)"
+license = "Apache-2.0"
+description = "Ultra-fast 4-step photorealistic & typography-capable text-to-image model under Apache-2.0 open weights (.safetensors)."
+entrypoint = "runner.py:Runner"
+runtime = "venv"
+python = ">=3.11"
+requirements = ["torch>=2.3", "diffusers>=0.31", "transformers>=4.44", "safetensors>=0.4", "sentencepiece"]
+
+[[task]]
+id = "flux_schnell_txt2img"
+kind = "txt2img"
+name = "FLUX.1-schnell (4-Step Apache-2.0)"
+studio = "cinema"
+best_for = "Commercial-friendly Apache-2.0 cinematic hero frames, crisp prompt adherence, and fast 4-step iteration"
+typical_seconds = "4-9s"
+
+[task.requires]
+gpu = true
+vram_mb = 12000
+capabilities = ["cuda", "diffusers"]
+
+[task.pricing]
+base_credits = 12.0
+per_megapixel_credits = 3.0
+per_step_credits = 0.0
+
+[task.inputs.prompt]
+type = "string"
+label = "Prompt"
+ui = "textarea"
+required = true
+placeholder = "Anamorphic 35mm cinema still of a robotic glass atelier overlooking Los Angeles at dusk"
+
+[task.inputs.width]
+type = "int"
+label = "Width"
+ui = "select"
+default = 1024
+enum = [768, 1024, 1280, 1344]
+
+[task.inputs.height]
+type = "int"
+label = "Height"
+ui = "select"
+default = 768
+enum = [576, 768, 1024]
+
+[task.inputs.steps]
+type = "int"
+label = "Steps (1-8)"
+default = 4
+min_value = 1
+max_value = 8
+
+[task.inputs.seed]
+type = "int"
+label = "Seed"
+default = 77
+
+[task.outputs]
+image = "image"
+
+[weights."black-forest-labs/FLUX.1-schnell"]
+rev = "main"
+license = "Apache-2.0"
+files = ["flux1-schnell.safetensors"]
