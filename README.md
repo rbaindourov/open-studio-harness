@@ -30,22 +30,36 @@ Anyone can spin up a hub, invite GPU contributors from behind any home router/NA
 
 ---
 
+## Live Studio & MECHA Economy UI
+
+| Multi-Model Cinema & Blender 3D Studio | MECHA (`MCH`) Marketplace & Payout Ledger |
+| :---: | :---: |
+| ![Open Studio Harness Studio UI](docs/assets/studio-ui.png) | ![Open Studio Harness MECHA Economy UI](docs/assets/economy-ui.png) |
+
+---
+
 ## 5-Minute Quickstart
 
+Install directly from the `v0.1.0` release wheel or from source:
+
 ```bash
-# 1. Clone & install
+# Option A: Install prebuilt wheel from GitHub Releases
+pip install https://github.com/rbaindourov/open-studio-harness/releases/download/v0.1.0/open_studio_harness-0.1.0-py3-none-any.whl
+studio hub --port 7860
+
+# Option B: Clone & install from source (editable dev mode)
 git clone https://github.com/rbaindourov/open-studio-harness.git
 cd open-studio-harness
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[hub,worker,dev]"
 
-# 2. Validate all 8 built-in plugins
+# Validate all 8 built-in plugins
 studio plugins validate ./plugins
 
-# 3. Start the Studio Hub (opens Web Studio UI at http://127.0.0.1:7860)
+# Start the Studio Hub (opens Web Studio UI at http://127.0.0.1:7860)
 studio hub --port 7860
 
-# 4. (Optional) Join a remote GPU/CPU contributor node from another terminal or machine
+# (Optional) Join a remote GPU/CPU contributor node from another terminal or machine
 studio join-code --hub http://127.0.0.1:7860
 studio worker join http://127.0.0.1:7860 \
   --code JOIN-XXXX-YYYY \
@@ -64,6 +78,7 @@ Open `http://127.0.0.1:7860` in your browser, pick a model or Cinema Director pr
 - [Plugin Authoring SDK](docs/plugin-authoring.md)
 - [MECHA (`MCH`) Economy & Payout Settlement](docs/mecha-economy.md)
 - [Security & Trust Model](docs/security-model.md)
+- [Publishing & Release Verification (PyPI / GHCR / Zenodo)](docs/publishing.md)
 
 ## License
 
