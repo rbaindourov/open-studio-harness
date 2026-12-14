@@ -13,7 +13,7 @@ import httpx
 import uvicorn
 
 from .. import __version__
-from ..common.config import load_config
+from ..common.config import load_config, resolve_plugins_dir
 from ..common.manifest import discover_plugins, load_plugin_manifest
 from ..hub.server import create_hub_app
 from ..worker.agent import WorkerAgent
@@ -49,7 +49,7 @@ def _cmd_hub(args: argparse.Namespace) -> int:
 
 def _cmd_worker_doctor(args: argparse.Namespace) -> int:
     cfg = load_config(args.config)
-    pdir = Path(args.plugins_dir or cfg.worker.plugins_dir).expanduser().resolve()
+    pdir = resolve_plugins_dir(args.plugins_dir or cfg.worker.plugins_dir)
     info = probe_capabilities(pdir)
     print(json.dumps({"plugins_dir": str(pdir), **info}, indent=2))
     return 0
@@ -59,7 +59,7 @@ def _cmd_worker_join(args: argparse.Namespace) -> int:
     cfg = load_config(args.config)
     agent = WorkerAgent(
         hub_url=args.hub_url or cfg.worker.hub_url,
-        plugins_dir=Path(args.plugins_dir or cfg.worker.plugins_dir),
+        plugins_dir=resolve_plugins_dir(args.plugins_dir or cfg.worker.plugins_dir),
         data_dir=Path(args.data_dir or cfg.worker.data_dir),
         node_id=args.node_id or cfg.worker.node_id or None,
         display_name=args.display_name or cfg.worker.display_name,
@@ -94,7 +94,7 @@ def _cmd_worker_serve(args: argparse.Namespace) -> int:
     advertise = args.advertise_url or f"http://127.0.0.1:{args.port}"
     agent = WorkerAgent(
         hub_url=args.hub_url or cfg.worker.hub_url,
-        plugins_dir=Path(args.plugins_dir or cfg.worker.plugins_dir),
+        plugins_dir=resolve_plugins_dir(args.plugins_dir or cfg.worker.plugins_dir),
         data_dir=Path(args.data_dir or cfg.worker.data_dir),
         node_id=args.node_id or cfg.worker.node_id or None,
         display_name=args.display_name or cfg.worker.display_name,

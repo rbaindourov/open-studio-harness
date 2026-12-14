@@ -1,0 +1,43 @@
+[plugin]
+id = "llm-prompt-enhance"
+version = "0.1.0"
+name = "OpenAI / vLLM Director Prompt Enhancer"
+license = "Apache-2.0"
+description = "Expands rough scene ideas into structured visual prompts using any local OpenAI-compatible vLLM/Ollama endpoint configured via STUDIO_LLM_BASE_URL."
+entrypoint = "runner.py:Runner"
+runtime = "host"
+python = ">=3.11"
+requirements = ["httpx>=0.27.0"]
+
+[[task]]
+id = "llm_prompt_enhance"
+kind = "prompt-enhance"
+name = "AI Cinema Prompt Director (Local vLLM)"
+studio = "utility"
+best_for = "Turning a 1-line idea into an art-directed prompt with composition, lighting, and camera guidance"
+typical_seconds = "1-3s"
+
+[task.requires]
+gpu = false
+vram_mb = 0
+capabilities = ["llm_openai"]
+
+[task.pricing]
+base_credits = 1.0
+per_megapixel_credits = 0.0
+per_step_credits = 0.0
+
+[task.inputs.prompt]
+type = "string"
+label = "Rough Idea"
+ui = "textarea"
+required = true
+placeholder = "futuristic street food vendor in the rain"
+
+[task.inputs.model]
+type = "string"
+label = "LLM Model Name"
+default = "Qwen/Qwen3-8B-AWQ"
+
+[task.outputs]
+data = "data"

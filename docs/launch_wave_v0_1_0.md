@@ -32,7 +32,7 @@ Ready-to-publish launch copy and compliance checklist for **Open Studio Harness 
 >
 > **Install from the v0.1.0 wheel:**
 > ```bash
-> pip install https://github.com/rbaindourov/open-studio-harness/releases/download/v0.1.0/open_studio_harness-0.1.0-py3-none-any.whl
+> pip install https://github.com/rbaindourov/open-studio-harness/releases/download/v0.1.1/open_studio_harness-0.1.1-py3-none-any.whl
 > studio hub --port 7860
 > ```
 >
@@ -148,7 +148,7 @@ Ready-to-publish launch copy and compliance checklist for **Open Studio Harness 
 > Try `v0.1.0` locally in 60 seconds:
 >
 > ```
-> pip install https://github.com/rbaindourov/open-studio-harness/releases/download/v0.1.0/open_studio_harness-0.1.0-py3-none-any.whl
+> pip install https://github.com/rbaindourov/open-studio-harness/releases/download/v0.1.1/open_studio_harness-0.1.1-py3-none-any.whl
 > studio hub --port 7860
 > ```
 >

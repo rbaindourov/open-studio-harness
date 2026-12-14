@@ -1,0 +1,64 @@
+[plugin]
+id = "sd-img2img-inpaint"
+version = "0.1.0"
+name = "SDXL Img2Img & Inpaint Studio"
+license = "CreativeML Open RAIL++-M"
+description = "Restyle, relight, or refine an uploaded image using SDXL img2img with adjustable denoising strength."
+entrypoint = "runner.py:Runner"
+runtime = "venv"
+python = ">=3.11"
+requirements = ["torch>=2.3", "diffusers>=0.30", "safetensors>=0.4", "pillow>=10.0.0"]
+
+[[task]]
+id = "sdxl_img2img"
+kind = "img2img"
+name = "SDXL Image-to-Image Restyler"
+studio = "image"
+best_for = "Restyling concept art, applying Cinema Director lighting to existing photos, or pipeline refinement"
+typical_seconds = "5-12s"
+
+[task.requires]
+gpu = true
+vram_mb = 8000
+capabilities = ["cuda", "diffusers"]
+
+[task.pricing]
+base_credits = 8.0
+per_megapixel_credits = 2.0
+per_step_credits = 0.08
+
+[task.inputs.prompt]
+type = "string"
+label = "Restyle Prompt"
+ui = "textarea"
+required = true
+placeholder = "Transform into neon-lit anamorphic cinema still with rain reflections"
+
+[task.inputs.image]
+type = "image"
+label = "Source Image"
+ui = "file"
+required = true
+
+[task.inputs.strength]
+type = "float"
+label = "Denoise Strength (0.15 - 0.90)"
+default = 0.55
+
+[task.inputs.steps]
+type = "int"
+label = "Steps"
+default = 24
+
+[task.inputs.seed]
+type = "int"
+label = "Seed"
+default = 42
+
+[task.outputs]
+image = "image"
+
+[weights."stabilityai/stable-diffusion-xl-base-1.0"]
+rev = "main"
+license = "CreativeML Open RAIL++-M"
+files = ["unet/diffusion_pytorch_model.fp16.safetensors"]

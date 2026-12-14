@@ -9,6 +9,27 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
+BUILTIN_PLUGINS_DIR = Path(__file__).resolve().parent.parent / "builtin_plugins"
+
+
+def resolve_plugins_dir(configured: str | Path | None) -> Path:
+    """Resolve the active plugins directory, falling back to packaged builtin_plugins.
+
+    If an explicit/local directory exists and contains at least one plugin manifest,
+    it takes precedence. Otherwise, wheel/PyPI installs outside a git checkout
+    automatically use the bundled reference plugins so `studio hub` works out of the box.
+    """
+    raw = str(configured or "").strip()
+    if raw:
+        candidate = Path(raw).expanduser().resolve()
+        if candidate.is_dir() and any(candidate.glob("*/studio-plugin.toml")):
+            return candidate
+        if raw != "./plugins" and candidate.is_dir():
+            return candidate
+    if BUILTIN_PLUGINS_DIR.is_dir() and any(BUILTIN_PLUGINS_DIR.glob("*/studio-plugin.toml")):
+        return BUILTIN_PLUGINS_DIR
+    return Path(raw or "./plugins").expanduser().resolve()
+
 
 class HubConfig(BaseModel):
     host: str = "0.0.0.0"
@@ -32,7 +53,7 @@ class HubConfig(BaseModel):
         return Path(self.data_dir).expanduser().resolve()
 
     def resolved_plugins_dir(self) -> Path:
-        return Path(self.plugins_dir).expanduser().resolve()
+        return resolve_plugins_dir(self.plugins_dir)
 
 
 class EconomyConfig(BaseModel):
@@ -66,6 +87,9 @@ class WorkerConfig(BaseModel):
     plugins_dir: str = "./plugins"
     sandbox_mode: str = "subprocess"  # "subprocess" | "bwrap" | "docker"
 
+    def resolved_plugins_dir(self) -> Path:
+        return resolve_plugins_dir(self.plugins_dir)
+
 
 class StudioConfig(BaseModel):
     hub: HubConfig = Field(default_factory=HubConfig)
@@ -96,6 +120,7 @@ def load_config(config_path: str | Path | None = None) -> StudioConfig:
         cfg.hub.data_dir = env
     if env := os.environ.get("STUDIO_PLUGINS_DIR"):
         cfg.hub.plugins_dir = env
+        cfg.worker.plugins_dir = env
     if env := os.environ.get("STUDIO_OPERATOR_TOKEN"):
         cfg.hub.operator_admin_token = env
     if env := os.environ.get("STUDIO_OPERATOR_FEE_BPS"):

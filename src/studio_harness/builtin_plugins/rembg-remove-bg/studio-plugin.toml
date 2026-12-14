@@ -1,0 +1,42 @@
+[plugin]
+id = "rembg-remove-bg"
+version = "0.1.0"
+name = "RemBG Alpha Background Removal"
+license = "MIT"
+description = "Removes image backgrounds into crisp transparent RGBA PNG/WebP cutouts using rembg (U2Net/BiRefNet) when available, with a deterministic border-chroma fallback."
+entrypoint = "runner.py:Runner"
+runtime = "host"
+python = ">=3.11"
+requirements = ["pillow>=10.0.0"]
+
+[[task]]
+id = "rembg_remove_bg"
+kind = "remove-bg"
+name = "Transparent Alpha Cutout (RemBG)"
+studio = "utility"
+best_for = "Isolating characters, props, and game sprites into transparent PNG cutouts for 2.5D scrollytelling or compositing"
+typical_seconds = "1-4s"
+
+[task.requires]
+gpu = false
+vram_mb = 0
+capabilities = ["cpu", "pillow"]
+
+[task.pricing]
+base_credits = 2.0
+per_megapixel_credits = 0.0
+per_step_credits = 0.0
+
+[task.inputs.image]
+type = "image"
+label = "Source Image"
+ui = "file"
+required = true
+
+[task.inputs.tolerance]
+type = "int"
+label = "Fallback Edge Tolerance"
+default = 28
+
+[task.outputs]
+image = "image"

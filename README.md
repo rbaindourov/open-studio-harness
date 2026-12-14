@@ -40,11 +40,11 @@ Anyone can spin up a hub, invite GPU contributors from behind any home router/NA
 
 ## 5-Minute Quickstart
 
-Install directly from the `v0.1.0` release wheel or from source:
+Install directly from the latest `v0.1.1` release wheel (bundles all 8 reference plugins out of the box) or from source:
 
 ```bash
-# Option A: Install prebuilt wheel from GitHub Releases
-pip install https://github.com/rbaindourov/open-studio-harness/releases/download/v0.1.0/open_studio_harness-0.1.0-py3-none-any.whl
+# Option A: Install prebuilt wheel from GitHub Releases (zero-config, works outside git clone)
+pip install https://github.com/rbaindourov/open-studio-harness/releases/download/v0.1.1/open_studio_harness-0.1.1-py3-none-any.whl
 studio hub --port 7860
 
 # Option B: Clone & install from source (editable dev mode)

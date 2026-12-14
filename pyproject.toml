@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "open-studio-harness"
-version = "0.1.0"
+version = "0.1.1"
 description = "Open-source Higgsfield-style multi-model AI image, cinema & Blender 3D studio with decentralized GPU contributor nodes and MECHA (MCH) reward ledger."
 readme = "README.md"
 license = "Apache-2.0"
@@ -69,7 +69,11 @@ studio-mcp = "studio_harness.mcp.server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-studio_harness = ["ui/*"]
+studio_harness = [
+  "ui/*",
+  "builtin_plugins/*/*.toml",
+  "builtin_plugins/*/*.py",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -91,3 +95,4 @@ warn_return_any = false
 warn_unused_ignores = true
 ignore_missing_imports = true
 mypy_path = "src"
+exclude = ["builtin_plugins"]
