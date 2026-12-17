@@ -3,7 +3,7 @@
 - **Latest Release:** `v0.1.1` (`https://github.com/rbaindourov/open-studio-harness/releases/tag/v0.1.1`)
 - **Repository:** `https://github.com/rbaindourov/open-studio-harness` (auto-mirrored from `git.local` on commit)
 - **Canonical Launch Article:** `https://webdesigner.la/open-studio-harness-distributed-gpu-ai-studio-v0-1-0` (`HTTP 200`, IndexNow submitted)
-- **Last Updated:** `2026-12-15`
+- **Last Updated:** `2026-12-17`
 
 ---
 
@@ -19,19 +19,13 @@
 - [x] **M8ven Trust Index Badge Added (`8075a3e`):** Added live `v0.1.1`, Apache-2.0, and M8ven Trust Index badge (`https://m8ven.ai/badge/mcp/rbaindourov/open-studio-harness`) to `README.md` (`HTTP 200`, mirrored to GitHub).
 - [x] **LinkedIn Launch Post Published Live (`2026-12-15`):** Published with `docs/assets/studio-ui.png` attached at `https://www.linkedin.com/feed/update/urn:li:activity:7538664886193643520/`.
 - [x] **Awesome MCP Servers Directory PR Opened (`2026-12-15`):** Opened live PR `#9961` on `TensorBlock/awesome-mcp-servers` (`https://github.com/TensorBlock/awesome-mcp-servers/pull/9961`, `docs/multimedia-processing.md`, listing all 5 `studio-mcp` tools).
+- [x] **Published `open-studio-harness` `0.1.1` to PyPI (`2026-12-17`):** Live at `https://pypi.org/project/open-studio-harness/0.1.1/` (`pip install open-studio-harness==0.1.1` and `studio --help` verified in a clean virtual environment).
 
 ---
 
 ## Unfinished TODOs (Resume Next Session)
 
 ### Package & Container Registries
-- [ ] **Publish `open-studio-harness` `0.1.1` to PyPI (`pip install open-studio-harness`):**
-  - Package name confirmed available (`HTTP 404` on `pypi.org/pypi/open-studio-harness/json`).
-  - Create scoped API token at `https://pypi.org/manage/account/token/` and run:
-    ```bash
-    PYPI_API_TOKEN="pypi-..." bash scripts/publish_release.sh --pypi
-    ```
-  - *(Optional)* Store `PYPI_API_TOKEN` in Vault (`vault.local`) and smoke-test `pip install open-studio-harness` in a fresh venv.
 - [ ] **Build & Push Multi-Variant Docker Images to GHCR (`ghcr.io/rbaindourov/open-studio-harness-*`):**
   - Start local Docker daemon, grant `write:packages` scope once, and push `hub`, `worker-cpu`, and `worker-cuda`:
     ```bash
