@@ -3,6 +3,8 @@
 [![Release v0.1.1](https://img.shields.io/github/v/release/rbaindourov/open-studio-harness?style=flat-square)](https://github.com/rbaindourov/open-studio-harness/releases/tag/v0.1.1)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 [![M8ven Trust](https://m8ven.ai/badge/mcp/rbaindourov/open-studio-harness)](https://m8ven.ai/mcp/rbaindourov/open-studio-harness?s=readme)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-rbaindourov-open-studio-harness-bfa45424/badge.svg)](https://www.tensorblock.co/mcp/servers/github-rbaindourov-open-studio-harness-bfa45424)
+
 
 **An open-source (Apache-2.0), Higgsfield-style multi-model AI Cinema, Image & Blender 3D Studio powered by a decentralized GPU contributor mesh and MECHA (`MCH`) reward ledger.**
 
